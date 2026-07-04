@@ -17,9 +17,31 @@ const DIRECTION_BACKWARD_LEFT := Vector3(-0.707106,0,-0.707106)
 @export_group("Movement")
 @export var momentum_decay: float = 10.0
 @export var air_momentum_decay: float = 1.0
-@export var air_acceleration : float = 2.0
-@export var air_stop_speed : float = 2.0
+@export var air_acceleration: float = 2.0
+@export var air_stop_speed: float = 2.0
 @export var air_control: float = 2.0
+var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+@export var speed: float = 8.0
+@export var damping: float = 2.0
+@export var tracking_angular_speed: float = 10.0
+
+@export_group("Ground Movement")
+@export var turn_speed: float = 2.0
+@export var accel: float = 10.0
+@export var friction: float = 6.0
+@export var stop_speed: float = 1.5
+
+@export_group("Jump")
+@export var jump_velocity: float = 15.0
+
+@export_group("Dash")
+@export var dash_velocity: float = 30.0
+@export var dash_gravity_scale: float = 0.2
+
+@export_group("Slide")
+@export var slide_speed_threshold: float = 12.0
+@export var slide_friction: float = 3.0
+@export var slide_steer_strength: float = 0.4
 
 @export_group("Stairs")
 var is_grounded := true
@@ -29,6 +51,8 @@ var was_grounded := true
 @export_group("Ledge Grab")
 @export var ledge_grab_reach: float = 0.5
 @export var max_wall_jump_angle: float = 80
+@export var ledge_slide_speed: float = 2.0
+@export var wall_boost: float = 10.0
 
 var lock_target: Node3D = null
 

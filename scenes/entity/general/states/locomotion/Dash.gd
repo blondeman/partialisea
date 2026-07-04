@@ -1,7 +1,5 @@
 extends LocomotionStateParticles
 
-@export var dash_velocity : float = 30
-
 const transition_timing = 0.3
 const dash_timing = 0.1
 const invulnerability_timing = 0.3
@@ -17,7 +15,7 @@ func default_lifecycle(input: InputPackage) -> String:
 			return "midair"
 			
 		var horizontal_speed = Vector3(character.velocity.x, 0, character.velocity.z).length()
-		if horizontal_speed > speed:
+		if horizontal_speed > character.speed:
 			return "slide"
 		
 		return best_input_that_can_be_paid(input)
@@ -48,9 +46,9 @@ func process_dash(input: InputPackage):
 		var input_direction := input.get_input_direction()
 
 		if input_direction.length_squared() > 0.001:
-			dash_direction = input_direction * dash_velocity
+			dash_direction = input_direction * character.dash_velocity
 		else:
-			dash_direction = character.global_transform.basis.z * dash_velocity
+			dash_direction = character.global_transform.basis.z * character.dash_velocity
 
 		character.frame_velocity.x = dash_direction.x
 		character.frame_velocity.z = dash_direction.z

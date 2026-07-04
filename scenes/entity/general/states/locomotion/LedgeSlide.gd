@@ -1,19 +1,17 @@
 extends LocomotionState
 
-@export var slide_speed: float = 2
-
 func update(delta: float, input: InputPackage):
 	character.status.ledge_slide_time += delta
 	apply_air_physics(delta, input)
-	character.frame_velocity.y -= gravity * delta
-	if character.frame_velocity.y < -slide_speed and character.status.can_slide():
-		character.frame_velocity.y = -slide_speed
+	character.frame_velocity.y -= character.gravity * delta
+	if character.frame_velocity.y < -character.ledge_slide_speed and character.status.can_slide():
+		character.frame_velocity.y = -character.ledge_slide_speed
 
 
 func default_lifecycle(input : InputPackage):
 	if character.is_on_floor_or_coyote():
 		var horizontal_speed = Vector3(character.frame_velocity.x, 0, character.frame_velocity.z).length()
-		if horizontal_speed > speed:
+		if horizontal_speed > character.speed:
 			return "slide"
 
 		character.status.ledge_slide_time = 0.0

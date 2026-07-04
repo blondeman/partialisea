@@ -5,7 +5,7 @@ var stun_timing: float = 0.0
 
 func update(delta: float, input: InputPackage):
 	decay_horizontal_velocity(character.momentum_decay, delta)
-	character.frame_velocity.y -= gravity * delta
+	character.frame_velocity.y -= character.gravity * delta
 
 
 func default_lifecycle(input: InputPackage) -> String:

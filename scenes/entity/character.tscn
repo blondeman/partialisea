@@ -34,12 +34,18 @@ health = NodePath("health")
 hitbox = NodePath("hitbox")
 status = NodePath("status")
 momentum_decay = 20.0
-air_acceleration = 16.0
+air_acceleration = 22.0
+air_stop_speed = 4.0
 air_control = 30.0
+friction = 3.0
+jump_velocity = 12.0
+dash_velocity = 18.0
+slide_speed_threshold = 8.0
 max_step_size = 0.6
 ledge_grab_reach = 0.7
 
 [node name="status" parent="." unique_id=1800756525 instance=ExtResource("2_j0nk3")]
+dash_cooldown = 0.8
 
 [node name="health" parent="." unique_id=13787964 node_paths=PackedStringArray("character") instance=ExtResource("14_rvcjf")]
 character = NodePath("..")
@@ -78,19 +84,15 @@ animation_blend_time = 0.1
 is_blend_space = true
 
 [node name="dash" parent="state_machine/locomotion" unique_id=905912519 instance=ExtResource("4_bix7t")]
-dash_velocity = 20.0
 animation_name = "dash"
 animation_blend_time = 0.1
 is_blend_space = true
 
 [node name="jump" parent="state_machine/locomotion" unique_id=1644593060 instance=ExtResource("7_l884r")]
-jump_velocity = 12.0
 animation_name = "jump"
 animation_blend_time = 0.1
 
 [node name="jump_dash" parent="state_machine/locomotion" unique_id=104782609 instance=ExtResource("8_bblvu")]
-jump_velocity = 12.0
-dash_velocity = 20.0
 animation_name = "dash"
 animation_blend_time = 0.1
 

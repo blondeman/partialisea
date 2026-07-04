@@ -1,9 +1,5 @@
 extends LocomotionStateParticles
 
-@export var jump_velocity : float = 15
-@export var dash_velocity : float = 30
-@export var dash_gravity_scale: float = 0.2
-
 const transition_timing = 0.3  
 const dash_jump_timing = 0.1
 
@@ -31,12 +27,12 @@ func process_dash_jump(input: InputPackage):
 		rotate_toward_direction(0, input_direction)
 		
 		if input_direction.length_squared() > 0.001:
-			dash_direction = input_direction * dash_velocity
+			dash_direction = input_direction * character.dash_velocity
 		else:
-			dash_direction = character.global_transform.basis.z * dash_velocity
+			dash_direction = character.global_transform.basis.z * character.dash_velocity
 		character.frame_velocity.x = dash_direction.x
 		character.frame_velocity.z = dash_direction.z
-		character.frame_velocity.y = jump_velocity
+		character.frame_velocity.y = character.jump_velocity
 		
 		character.status.start_dash_cooldown()
 		character.status.consume_coyote()
