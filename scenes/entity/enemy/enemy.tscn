@@ -31,14 +31,19 @@ animation = &"dash"
 resource_local_to_scene = true
 blend_point_0/node = SubResource("AnimationNodeAnimation_8ai8p")
 blend_point_0/pos = Vector2(-1, 0)
+blend_point_0/name = &"0"
 blend_point_1/node = SubResource("AnimationNodeAnimation_lslkc")
 blend_point_1/pos = Vector2(0, -1)
+blend_point_1/name = &"1"
 blend_point_2/node = SubResource("AnimationNodeAnimation_q3c63")
 blend_point_2/pos = Vector2(1, 0)
+blend_point_2/name = &"2"
 blend_point_3/node = SubResource("AnimationNodeAnimation_o6xqe")
 blend_point_3/pos = Vector2(0, 1)
+blend_point_3/name = &"3"
 blend_point_4/node = SubResource("AnimationNodeAnimation_t142n")
 blend_point_4/pos = Vector2(0, 0)
+blend_point_4/name = &"4"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fhihl"]
 resource_local_to_scene = true
@@ -65,14 +70,19 @@ animation = &"idle"
 resource_local_to_scene = true
 blend_point_0/node = SubResource("AnimationNodeAnimation_w3so6")
 blend_point_0/pos = Vector2(-1, 0)
+blend_point_0/name = &"0"
 blend_point_1/node = SubResource("AnimationNodeAnimation_yt3fj")
 blend_point_1/pos = Vector2(0, -1)
+blend_point_1/name = &"1"
 blend_point_2/node = SubResource("AnimationNodeAnimation_20uax")
 blend_point_2/pos = Vector2(0, 1)
+blend_point_2/name = &"2"
 blend_point_3/node = SubResource("AnimationNodeAnimation_321ia")
 blend_point_3/pos = Vector2(1, 0)
+blend_point_3/name = &"3"
 blend_point_4/node = SubResource("AnimationNodeAnimation_yh4so")
 blend_point_4/pos = Vector2(0, 0)
+blend_point_4/name = &"4"
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ll2t4"]
 resource_local_to_scene = true
@@ -107,6 +117,9 @@ input_handler = NodePath("EnemyInputHandler")
 
 [node name="target" parent="." index="0" unique_id=1718967945 instance=ExtResource("3_4kjq8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="health" parent="." index="2" unique_id=13787964]
+max_health = 5
 
 [node name="EnemyInputHandler" parent="." index="3" unique_id=1301081944 instance=ExtResource("2_4kjq8")]
 random_dash_dodge_range = 8.0

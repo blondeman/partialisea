@@ -1,4 +1,12 @@
-extends LocomotionState
+extends LocomotionStateParticles
+
+func enter():
+	create_particles()
+
+
+func exit():
+	stop_particles()
+
 
 func update(delta: float, input: InputPackage):
 	character.status.ledge_slide_time += delta
@@ -6,6 +14,8 @@ func update(delta: float, input: InputPackage):
 	character.frame_velocity.y -= character.gravity * delta
 	if character.frame_velocity.y < -character.ledge_slide_speed and character.status.can_slide():
 		character.frame_velocity.y = -character.ledge_slide_speed
+	
+	set_particle_position(character.global_position)
 
 
 func default_lifecycle(input : InputPackage):

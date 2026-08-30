@@ -1,4 +1,12 @@
-extends LocomotionState
+extends LocomotionStateParticles
+
+func enter():
+	create_particles()
+
+
+func exit():
+	stop_particles()
+
 
 func default_lifecycle(input: InputPackage) -> String:
 	if not character.is_on_floor_or_coyote():
@@ -18,6 +26,8 @@ func update(delta: float, input: InputPackage):
 	process_slide(delta, input)
 	process_rotation(delta, input.get_input_direction())
 	character.frame_velocity.y -= character.gravity * delta
+	
+	set_particle_position(character.global_position)
 
 func process_slide(delta: float, input: InputPackage):
 	var horizontal_vel = Vector3(character.frame_velocity.x, 0, character.frame_velocity.z)

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dcipclpg15y3y"]
+
+[ext_resource type="Script" uid="uid://cn267jnxwshbc" path="res://scenes/entity/general/states/combat/ThrowAttack.gd" id="1_wsf1d"]
+[ext_resource type="PackedScene" uid="uid://dg2l5bnvvur5h" path="res://scenes/entity/general/weapons/dagger.tscn" id="2_plbdk"]
+
+[node name="throw_attack" type="Node" unique_id=1567796745]
+script = ExtResource("1_wsf1d")
+throwable = ExtResource("2_plbdk")
+animation_name = "throw_attack"
+state_name = "throw_attack"
+priority = 6
+can_loop = true

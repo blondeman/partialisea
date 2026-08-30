@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://brfsc5uny6yqf"]
 
 [ext_resource type="Script" uid="uid://bd2podicybgsy" path="res://scenes/entity/general/states/locomotion/Slide.gd" id="1_hin7n"]
+[ext_resource type="PackedScene" uid="uid://bib2ddn4gllu4" path="res://scenes/effects/dust_slide.tscn" id="2_bc8xn"]
 
 [node name="slide" type="Node" unique_id=498822131]
 script = ExtResource("1_hin7n")
+particles = ExtResource("2_bc8xn")
 state_name = "slide"

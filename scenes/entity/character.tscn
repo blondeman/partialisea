@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://chsoueweepwb3" path="res://scenes/entity/general/states/combat/hitstun.tscn" id="15_h1xxs"]
 [ext_resource type="PackedScene" uid="uid://c4ij8566vxwmv" path="res://scenes/entity/general/states/locomotion/ledge_boost.tscn" id="15_ihy37"]
 [ext_resource type="PackedScene" uid="uid://da5ligs6w1iil" path="res://scenes/entity/general/states/locomotion/ledge_slide.tscn" id="16_ihy37"]
+[ext_resource type="PackedScene" uid="uid://dcipclpg15y3y" path="res://scenes/entity/general/states/combat/throw_attack.tscn" id="21_iw2it"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_u8vuu"]
 
@@ -49,6 +50,7 @@ dash_cooldown = 0.8
 
 [node name="health" parent="." unique_id=13787964 node_paths=PackedStringArray("character") instance=ExtResource("14_rvcjf")]
 character = NodePath("..")
+max_health = 20
 poise_regen_rate = 1.0
 base_stun_duration = 0.6
 min_stun_duration = 0.2
@@ -128,6 +130,8 @@ state_name = "light_attack2"
 priority = 5
 
 [node name="hitstun" parent="state_machine/combat" unique_id=1267284484 instance=ExtResource("15_h1xxs")]
+
+[node name="throw_attack" parent="state_machine/combat" unique_id=1567796745 instance=ExtResource("21_iw2it")]
 
 [connection signal="on_calculated_hit_stun" from="health" to="state_machine/locomotion/hitstun" method="_on_health_on_calculated_hit_stun"]
 [connection signal="on_calculated_hit_stun" from="health" to="state_machine/combat/hitstun" method="_on_health_on_calculated_hit_stun"]

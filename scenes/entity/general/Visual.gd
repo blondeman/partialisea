@@ -25,5 +25,11 @@ func reset_weapon():
 	if weapon:
 		weapon.reset()
 
+func spawn_throwable(scene: PackedScene, state: CombatState, direction: Vector3, speed: float):
+	var instance = scene.instantiate()
+	SceneManager.active_scene.add_child(instance)
+	instance.global_position = global_position
+	instance.launch(state, direction, speed)
+
 func set_blend_space_2d_position(direction: Vector2):
 	blend_state.set_blend_space_2d_position(direction)

@@ -27,3 +27,6 @@ func get_combat_actions(inputPackage: InputPackage):
 	
 	if Input.is_action_pressed("attack"):
 		inputPackage.combat_actions.append("light_attack")
+	
+	if Input.is_action_pressed("throw"):
+		inputPackage.combat_actions.append("throw_attack")

@@ -5,13 +5,12 @@ Bug - Moth
 Rodent - Mouse
 Rodent - Chipmunk
 Rodent - Rat
-Frog - Frog
-Frog - Toad
+Amphibian - Frog
+Amphibian - Toad
+Amphibian - Salamander
 Bird - Raven
 Bird - Owl
 Bird - Jay
-Lizard - Lizard
-Lizard - Snake
 Canine - Cat
 Canine - Dog
 Canine - Fox
